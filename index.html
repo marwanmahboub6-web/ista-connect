@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISTA Connect Ultimate</title>
+
+<style>
+:root{
+--bg:rgba(255,255,255,0.85);
+--text:#000;
+--card:rgba(255,255,255,0.7);
+}
+.dark{
+--bg:rgba(0,0,0,0.8);
+--text:#fff;
+--card:rgba(0,0,0,0.6);
+}
+
+body{
+margin:0;
+font-family:Arial;
+color:var(--text);
+background:url('ofppt.png') no-repeat center center fixed;
+background-size:cover;
+}
+
+/* UI */
+.box{
+background:var(--card);
+backdrop-filter:blur(10px);
+padding:20px;
+margin:20px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+header{
+background:linear-gradient(135deg,#007BFF,#00c6ff);
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.toggle{
+position:fixed;
+top:10px;
+right:10px;
+background:black;
+color:white;
+padding:8px;
+border-radius:10px;
+cursor:pointer;
+}
+
+select,input{
+padding:10px;
+margin:5px;
+width:90%;
+}
+
+.btn{
+background:#007BFF;
+color:white;
+padding:8px 12px;
+border-radius:8px;
+text-decoration:none;
+display:inline-block;
+margin:5px;
+}
+
+.card{
+background:var(--bg);
+padding:10px;
+margin:5px 0;
+border-radius:10px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+th,td{
+border:1px solid #ddd;
+padding:10px;
+}
+th{
+background:#007BFF;
+color:white;
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="toggle" onclick="toggleMode()">🌙</div>
+
+<header>
+<h1>ISTA Connect Ultimate</h1>
+<p>Plateforme intelligente des stagiaires OFPPT</p>
+</header>
+
+<!-- FILIERE -->
+<div class="box">
+
+<h2>🎓 Filière</h2>
+<select onchange="selectFiliere(this.value)">
+<option value="">-- Choisir --</option>
+<option value="dev">Développement</option>
+<option value="reseau">Réseaux</option>
+<option value="gestion">Gestion</option>
+<option value="electric">Électricité</option>
+<option value="meca">Mécanique</option>
+<option value="commerce">Commerce</option>
+<option value="hotellerie">Hôtellerie</option>
+<option value="industrie">Industrie</option>
+</select>
+
+<div id="details"></div>
+
+<h3>👥 Groupe</h3>
+<select onchange="selectGroup(this.value)">
+<option value="">-- Groupe --</option>
+<option value="g1">Groupe 1</option>
+<option value="g2">Groupe 2</option>
+</select>
+
+<div id="emploi"></div>
+<div id="exam"></div>
+
+</div>
+
+<!-- DOCUMENT -->
+<div class="box">
+<h2>📄 Demande de documents</h2>
+
+<select id="doc">
+<option>Attestation</option>
+<option>Relevé de notes</option>
+<option>Convention de stage</option>
+</select>
+
+<input id="nom" placeholder="Nom complet">
+<button class="btn" onclick="demandeDoc()">Demander</button>
+
+<p id="docMsg"></p>
+</div>
+
+<!-- CHAT -->
+<div class="box">
+<h2>🤖 Assistant</h2>
+
+<input id="chatInput" placeholder="Pose ta question...">
+<button class="btn" onclick="chat()">Envoyer</button>
+
+<div id="chatBox"></div>
+</div>
+
+<!-- ANNONCES -->
+<div class="box">
+<h2>📢 Annonces</h2>
+
+<input id="search" placeholder="Rechercher..." onkeyup="searchAnnonce()">
+
+<div id="annoncesList">
+<div class="card">📢 Examen le 10 Avril</div>
+</div>
+
+<input id="newAnnonce" placeholder="Nouvelle annonce">
+<button class="btn" onclick="addAnnonce()">Ajouter</button>
+</div>
+
+<!-- SERVICE CLIENT -->
+<div class="box">
+<h2>📞 Service Client</h2>
+
+<a class="btn" href="https://www.facebook.com/profile.php?id=100090503596194" target="_blank">Facebook</a>
+<a class="btn" href="https://wa.me/212634442006" target="_blank">WhatsApp</a>
+<a class="btn" href="mailto:ista.connect@gmail.com">Email</a>
+
+</div>
+
+<footer>
+<p>Marouan - Sami - Zineb - Zakaria</p>
+</footer>
+
+<script>
+
+// DARK MODE
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+
+let filiere="";
+
+// FILIERE + COURS + VIDEOS
+function selectFiliere(f){
+filiere=f;
+let c="";
+
+// DEV
+if(f==="dev"){
+c=`
+<h3>💻 Développement</h3>
+<div class="card">
+<a class="btn" href="https://www.w3schools.com/html/" target="_blank">HTML</a>
+<a class="btn" href="https://www.youtube.com/watch?v=qz0aGYrrlhU" target="_blank">Vidéo HTML</a>
+<a class="btn" href="https://www.w3schools.com/js/" target="_blank">JavaScript</a>
+<a class="btn" href="https://www.youtube.com/watch?v=W6NZfCO5SIk" target="_blank">Vidéo JS</a>
+</div>`;
+}
+
+// RESEAU
+if(f==="reseau"){
+c=`
+<h3>🌐 Réseaux</h3>
+<div class="card">
+<a class="btn" href="https://www.netacad.com/" target="_blank">Cisco</a>
+<a class="btn" href="https://www.youtube.com/watch?v=qiQR5rTSshw" target="_blank">Vidéo Réseaux</a>
+</div>`;
+}
+
+// GESTION
+if(f==="gestion"){
+c=`
+<h3>📊 Gestion</h3>
+<div class="card">
+<a class="btn" href="https://www.coursera.org/" target="_blank">Cours</a>
+<a class="btn" href="https://www.youtube.com/watch?v=3JluqTojuME" target="_blank">Vidéo</a>
+</div>`;
+}
+
+// ELECTRIC
+if(f==="electric"){
+c=`
+<h3>⚡ Électricité</h3>
+<div class="card">
+<a class="btn" href="https://www.electrical4u.com/" target="_blank">Cours</a>
+<a class="btn" href="https://www.youtube.com/watch?v=mc979OhitAg" target="_blank">Vidéo</a>
+</div>`;
+}
+
+// MECA
+if(f==="meca"){
+c=`
+<h3>🔧 Mécanique</h3>
+<div class="card">
+<a class="btn" href="https://www.engineeringtoolbox.com/" target="_blank">Cours</a>
+<a class="btn" href="https://www.youtube.com/watch?v=Yt5oX0v8p9A" target="_blank">Vidéo</a>
+</div>`;
+}
+
+// COMMERCE
+if(f==="commerce"){
+c=`
+<h3>🛒 Commerce</h3>
+<div class="card">
+<a class="btn" href="https://www.shopify.com/learn" target="_blank">E-commerce</a>
+<a class="btn" href="https://www.youtube.com/watch?v=1k2d6DEc7Qk" target="_blank">Vidéo</a>
+</div>`;
+}
+
+// HOTEL
+if(f==="hotellerie"){
+c=`
+<h3>🍽️ Hôtellerie</h3>
+<div class="card">
+<a class="btn" href="https://www.edx.org/" target="_blank">Cours</a>
+<a class="btn" href="https://www.youtube.com/watch?v=Z6n3Zl3mX8E" target="_blank">Vidéo</a>
+</div>`;
+}
+
+// INDUSTRIE
+if(f==="industrie"){
+c=`
+<h3>🏭 Industrie</h3>
+<div class="card">
+<a class="btn" href="https://www.khanacademy.org/" target="_blank">Cours</a>
+<a class="btn" href="https://www.youtube.com/watch?v=8lQ1cJr4j0Q" target="_blank">Vidéo</a>
+</div>`;
+}
+
+document.getElementById("details").innerHTML=c;
+}
+
+// EMPLOI
+function selectGroup(g){
+document.getElementById("emploi").innerHTML=`
+<h3>📅 Emploi du temps</h3>
+<table>
+<tr><th>Jour</th><th>8-10</th><th>10-12</th><th>14-16</th></tr>
+<tr><td>Lundi</td><td>Cours</td><td>TP</td><td>Libre</td></tr>
+<tr><td>Mardi</td><td>Cours</td><td>TP</td><td>Projet</td></tr>
+<tr><td>Mercredi</td><td>TP</td><td>Cours</td><td>Libre</td></tr>
+<tr><td>Jeudi</td><td>Cours</td><td>TP</td><td>Libre</td></tr>
+<tr><td>Vendredi</td><td>Projet</td><td>Révision</td><td>Libre</td></tr>
+<tr><td>Samedi</td><td>TP</td><td>Libre</td><td>Libre</td></tr>
+</table>`;
+document.getElementById("exam").innerHTML="📅 Examens en Avril";
+}
+
+// DOC
+function demandeDoc(){
+let nom=document.getElementById("nom").value;
+if(nom){
+document.getElementById("docMsg").innerText="✅ Demande envoyée";
+}
+}
+
+// CHAT
+function chat(){
+let input=document.getElementById("chatInput").value;
+document.getElementById("chatBox").innerHTML+="<div class='card'>👤 "+input+"</div>";
+document.getElementById("chatBox").innerHTML+="<div class='card'>🤖 Réponse automatique</div>";
+}
+
+// ANNONCES
+function addAnnonce(){
+let text=document.getElementById("newAnnonce").value;
+if(text){
+let div=document.createElement("div");
+div.className="card";
+div.innerText="📢 "+text;
+annoncesList.appendChild(div);
+}
+}
+
+function searchAnnonce(){
+let input=document.getElementById("search").value.toLowerCase();
+let cards=document.querySelectorAll("#annoncesList .card");
+
+cards.forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(input)?"block":"none";
+});
+}
+
+</script>
+
+</body>
+</html>
